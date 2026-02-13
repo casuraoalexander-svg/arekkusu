@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ffd6e8, #ffeef5);
+        font-family: Arial, sans-serif;
+        text-align: center;
+        position: relative;
+    }
+
+    .container {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        z-index: 10;
+        max-width: 90%;
+    }
+
+    h1 {
+        color: #ff4b8b;
+        font-size: 2rem;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: 0.3s ease;
+        margin: 10px;
+        position: relative;
+    }
+
+    #yesBtn {
+        background-color: #ff4b8b;
+        color: white;
+    }
+
+    #noBtn {
+        background-color: #ddd;
+        color: black;
+        position: absolute;
+    }
+
+    .cat {
+        position: absolute;
+        animation: float 6s linear infinite;
+        font-size: 24px;
+        opacity: 0.8;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh); opacity: 0; }
+        50% { opacity: 1; }
+        100% { transform: translateY(-10vh); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+    <h1>Ciara 😻<br>Will You Be My Valentine?</h1>
+    <button id="yesBtn">Yes 😽</button>
+    <button id="noBtn">No 😿</button>
+</div>
+
+<script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    let yesScale = 1;
+
+    function growYes() {
+        yesScale += 0.2;
+        yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    function moveNo() {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+        growYes();
+    }
+
+    noBtn.addEventListener("mouseover", moveNo);
+    noBtn.addEventListener("click", moveNo);
+
+    yesBtn.addEventListener("click", () => {
+        confetti({
+            particleCount: 200,
+            spread: 100,
+            origin: { y: 0.6 }
+        });
+
+        setTimeout(() => {
+            window.location.href = "yes_page.html";
+        }, 1500);
+    });
+
+    // Floating meme cats
+    function createCat() {
+        const cats = ["😺","😻","😽","🐱","😸"];
+        const cat = document.createElement("div");
+        cat.classList.add("cat");
+        cat.innerHTML = cats[Math.floor(Math.random() * cats.length)];
+        cat.style.left = Math.random() * 100 + "vw";
+        cat.style.fontSize = (Math.random() * 20 + 20) + "px";
+        cat.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(cat);
+
+        setTimeout(() => cat.remove(), 6000);
+    }
+
+    setInterval(createCat, 300);
+</script>
+
+</body>
+</html>
